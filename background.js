@@ -1137,7 +1137,7 @@ async function runScan() {
                 s.unsubCandidates.push({ url: u, date: dateStr });
                 // One-click needs https (RFC 8058); http links stay browser links.
                 const testEndpoint = ALLOW_LOOPBACK_HTTP_FOR_TESTING && u.startsWith('http://127.0.0.1:8765/');
-                if (oneClick && (u.startsWith('https:') || testEndpoint)) {
+                if (oneClick && (/^https:\/\//i.test(u) || testEndpoint)) {
                   s.oneClickCandidates.push({ url: u, date: dateStr });
                   s.methodCandidates.push({ type: 'oneclick', url: u, date: dateStr });
                 }
